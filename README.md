@@ -1,158 +1,48 @@
-# House of Darmoji — Portfolio Website
+# House of Darmoji
 
-Official portfolio website for **[houseofdarmoji.com](https://houseofdarmoji.com)** — a technology-first venture studio founded by two engineers from Hyderabad, building and validating 25 business models through rapid execution, real market testing, and disciplined learning.
+An independent venture studio website built with Next.js App Router, React, TypeScript and Tailwind CSS 4.
 
----
+## Local development
 
-## Tech Stack
+Use Node.js 24 LTS (`nvm use` when nvm is available), then:
 
-| Layer | Technology |
-|---|---|
-| Framework | React 19 + TypeScript |
-| Build Tool | Vite 8 |
-| Styling | Tailwind CSS v4 |
-| Animations | Framer Motion |
-| Icons | Lucide React (brand icons as inline SVGs) |
-| Routing | React Router DOM v7 |
-| Contact Form | Web3Forms (free, no backend) |
-| Email | Zoho Mail — support@houseofdarmoji.com |
-
----
-
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── Navbar.tsx          # Fixed top nav with scroll-aware background
-│   └── Footer.tsx          # Footer with links, socials, logo
-├── sections/
-│   ├── Hero.tsx            # Landing hero with logo, badge, stats, CTAs
-│   ├── WhatWeDo.tsx        # Venture studio model + 4-step validation framework
-│   ├── Story.tsx           # Founders' origin story + three core pillars
-│   ├── Team.tsx            # Founder cards (Vineeth + Aadarsh) + future member placeholder
-│   ├── Challenge.tsx       # The 25 Business Models challenge + progress tracker
-│   ├── Philosophy.tsx      # Four guiding principles + founder quote
-│   └── Contact.tsx         # Contact form wired to Web3Forms → Zoho Mail
-├── App.tsx                 # Root layout — section order
-├── index.css               # Global styles, Tailwind base, glass utilities
-└── main.tsx                # React entry point
-public/
-├── logo.png                # Primary logo (D with tree) — used in Navbar + Hero
-└── logo-full.png           # Full logo variant
-```
-
----
-
-## Page Sections (in order)
-
-1. **Hero** — Venture studio positioning, logo mark, stats (25 models · 2 founders · ∞ opportunities)
-2. **What We Do** — 4-step validation framework: Problem Discovery → Rapid Build → Market Validation → Decision Point
-3. **Our Story** — Background, the 25-model challenge, execution-first approach
-4. **The Team** — Vineeth Reddy (Full Stack Engineer) + Aadarsh Reddy (AI/ML Engineer) + future member placeholder
-5. **The 25 Challenge** — Business model categories, structured framework framing, venture progress tracker
-6. **Philosophy** — Rapid Experimentation · Technology as Leverage · Impact & Sustainable Growth · Global Thinking Local Roots
-7. **Contact** — Form connected to Web3Forms, delivers to support@houseofdarmoji.com
-
----
-
-## Getting Started
-
-### Prerequisites
-- Node.js 18+
-- npm
-
-### Install & Run
-
-```bash
+```sh
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-### Build for Production
+Optional: put your Web3Forms browser access key in `NEXT_PUBLIC_WEB3FORMS_KEY`. During migration, copy the value from the previous `VITE_WEB3FORMS_KEY`; Next.js does not read the Vite variable. Without the key, the visible contact form opens an email draft after the visitor chooses Continue in email. Never put private credentials in a NEXT_PUBLIC variable.
 
-```bash
-npm run build
-npm run preview   # preview the production build locally
-```
-
-### Lint
-
-```bash
+```sh
 npm run lint
+npm run typecheck
+npm run build
+npm start
 ```
 
----
+Deploy to a host supporting Next.js on Node 24. This is a Next.js server build, not the previous Vite `dist` deployment. Update hosting build command to `npm run build` and runtime command to `npm start` (or use the host's Next.js integration).
 
-## Environment Variables
+## Structure
 
-Create a `.env` file in the project root (already gitignored):
+- `src/app`: App Router pages, metadata, sitemap, robots and not-found page.
+- `src/components`: navigation, form, process disclosure and venture filters.
+- `src/sections`: the original seven sections, rendered on the server.
+- `src/index.css`: shared responsive design tokens, royal palette and consistent component styles.
+- `DESIGN.md`: design direction and constraints.
 
-```env
-VITE_WEB3FORMS_KEY=your_web3forms_access_key
-```
+Original venture, founder, process and philosophy content lives in `src/lib/content.ts`. The hero is text-led; venture details appear in the Challenge section with status filters. There are no invented product previews. Two shipped projects do not imply two commercially validated business models.
 
-**To get a Web3Forms key (free, takes 2 minutes):**
-1. Go to [web3forms.com](https://web3forms.com)
-2. Enter `support@houseofdarmoji.com`
-3. Click **Create Access Key**
-4. Check Zoho Mail inbox and copy the key into `.env`
+The original seven sections and anchor IDs are preserved. Main content is server-rendered and remains visible without animation JavaScript. Reduced-motion preferences are respected. See `CONTENT-AUDIT.md` for the content and design correction audit.
 
-The contact form POSTs directly to Web3Forms from the browser — no backend required. Free tier: 250 submissions/month.
+## Compatibility notes
 
----
+TypeScript remains on 5.9 because the current Next.js lint stack declares TypeScript below 6.1. ESLint remains on the latest 9.x patch because the React, import and accessibility plugins bundled with `eslint-config-next` do not yet declare ESLint 10 compatibility. npm marks ESLint 9 as unsupported upstream; reassess this when the Next.js plugin tree supports 10. Do not bypass those peer requirements with force-install flags.
 
-## The Founders
+## Animation sources
 
-| | Vineeth Reddy Kancharakuntla | Aadarsh Reddy Depa |
-|---|---|---|
-| **Role** | Co-Founder · Full Stack Engineer | Co-Founder · AI/ML Engineer |
-| **Background** | 3+ years industry experience, production systems | Final year CSE (AI & ML), applied AI focus |
-| **GitHub** | [eternalbasic1](https://github.com/eternalbasic1) | [aadarshreddydepa](https://github.com/aadarshreddydepa) |
-| **LinkedIn** | [kancharakuntlavineethreddy](https://www.linkedin.com/in/kancharakuntlavineethreddy/) | [aadarsh-reddy-depa](https://www.linkedin.com/in/aadarsh-reddy-depa-19b88722b/) |
-| **X** | [@KancharakuntlaV](https://x.com/KancharakuntlaV) | — |
+Selected React Bits sources are vendored under `src/components/react-bits`, with the full upstream license and provenance. Web Threads is dynamically loaded only for visitors who permit motion; the background respects reduced-motion preferences. The primary CTA uses a bounded Magnet effect. Text and navigation animations preserve server-rendered content and normal keyboard/touch behavior. No `vgpu` dependency is needed by the selected components.
 
----
+## Responsive verification
 
-## Design System
-
-- **Background:** `#080B14` (near-black deep navy)
-- **Primary accent:** Violet / Indigo gradient
-- **Secondary accents:** Emerald (team), Amber (challenge), Rose (philosophy)
-- **Glass effect:** `glass` utility class — `bg-white/4 border border-white/8 backdrop-blur-sm`
-- **Gradient text:** `gradient-text` utility — violet → indigo → blue
-- **Font:** Inter (Google Fonts, weights 300–900)
-
----
-
-## Adding a New Team Member
-
-In [src/sections/Team.tsx](src/sections/Team.tsx), add a new object to the `team` array following the existing pattern. The placeholder card will automatically shift to the next slot.
-
-```ts
-{
-  name: 'First Name',
-  surname: 'Last Name',
-  role: 'Co-Founder · Role',
-  avatar: 'FL',
-  gradient: 'from-pink-500 via-rose-500 to-red-600',
-  ring: 'ring-pink-500/30',
-  glow: 'shadow-pink-900/50',
-  bio: '...',
-  tags: [...],
-  tagColor: 'bg-pink-500/10 text-pink-300 border-pink-500/20',
-  socials: [...],
-}
-```
-
----
-
-## Contact
-
-- **Email:** support@houseofdarmoji.com
-- **Website:** houseofdarmoji.com
-- **Instagram:** houseofdarmoji
-
----
-
-© 2025 House of Darmoji. Building and validating technology-driven ventures.
+See [the founder responsive review](docs/responsive-review.md) for mobile and tablet checks. If a restricted build environment blocks Turbopack's local worker port, `npm run build -- --webpack` uses Next.js's bundled webpack compiler; this production build has been validated.
