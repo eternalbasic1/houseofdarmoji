@@ -15,7 +15,7 @@ export default function Team() {
               Meet the <span>Founders</span>
             </>
           }
-          description="Two cousins united by technology, fuelled by ambition, and determined to make their mark on the business world — one venture at a time."
+          description="Combining engineering expertise with entrepreneurial ambition to build, test, and grow ventures that solve real problems."
           centered
         />
         <div className="founder-grid">
